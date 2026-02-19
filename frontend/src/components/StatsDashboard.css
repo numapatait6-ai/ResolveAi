@@ -1,0 +1,173 @@
+.stats-dashboard {
+  background-color: white;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 30px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.stats-dashboard h2 {
+  margin-top: 0;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+/* Stats grid */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.stat-card {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 20px;
+  border-radius: 8px;
+  text-align: center;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.stat-value {
+  font-size: 2.5rem;
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+.stat-label {
+  font-size: 0.9rem;
+  opacity: 0.9;
+}
+
+/* Breakdown sections */
+.breakdowns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.breakdown {
+  background-color: #f8f9fa;
+  padding: 15px;
+  border-radius: 6px;
+}
+
+.breakdown h3 {
+  margin-top: 0;
+  margin-bottom: 15px;
+  font-size: 1rem;
+  color: #555;
+}
+
+.breakdown-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.breakdown-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.breakdown-label {
+  width: 80px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.9rem;
+}
+
+.color-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+/* Priority dot colors */
+.color-dot.priority-low { background-color: #28a745; }
+.color-dot.priority-medium { background-color: #ffc107; }
+.color-dot.priority-high { background-color: #fd7e14; }
+.color-dot.priority-critical { background-color: #dc3545; }
+
+/* Category dot colors */
+.color-dot.category-billing { background-color: #6610f2; }
+.color-dot.category-technical { background-color: #17a2b8; }
+.color-dot.category-account { background-color: #6f42c1; }
+.color-dot.category-general { background-color: #6c757d; }
+
+.breakdown-bar-container {
+  flex: 1;
+  height: 8px;
+  background-color: #e9ecef;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.breakdown-bar {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.3s ease;
+}
+
+/* Priority bar colors */
+.breakdown-bar.priority-low { background-color: #28a745; }
+.breakdown-bar.priority-medium { background-color: #ffc107; }
+.breakdown-bar.priority-high { background-color: #fd7e14; }
+.breakdown-bar.priority-critical { background-color: #dc3545; }
+
+/* Category bar colors */
+.breakdown-bar.category-billing { background-color: #6610f2; }
+.breakdown-bar.category-technical { background-color: #17a2b8; }
+.breakdown-bar.category-account { background-color: #6f42c1; }
+.breakdown-bar.category-general { background-color: #6c757d; }
+
+.breakdown-count {
+  min-width: 30px;
+  text-align: right;
+  font-weight: 600;
+  color: #555;
+}
+
+.capitalize {
+  text-transform: capitalize;
+}
+
+/* Last updated */
+.last-updated {
+  margin-top: 20px;
+  text-align: right;
+  color: #999;
+  font-size: 0.8rem;
+}
+
+/* Loading and error states */
+.stats-dashboard.loading,
+.stats-dashboard.error {
+  text-align: center;
+  padding: 40px;
+}
+
+.stats-dashboard.error button {
+  background-color: #dc3545;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .breakdowns {
+    grid-template-columns: 1fr;
+  }
+  
+  .stat-value {
+    font-size: 2rem;
+  }
+}
