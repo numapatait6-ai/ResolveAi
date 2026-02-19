@@ -1,9 +1,13 @@
 from rest_framework.decorators import api_view
 from rest_framework.response import Response
 from rest_framework import status
-from django.db.models import Q
+from django.db.models import Q, Count
+from django.utils import timezone
+from datetime import timedelta
+
 from .models import Ticket
 from .serializers import TicketSerializer
+
 
 @api_view(['GET', 'POST'])
 def ticket_list(request):
@@ -60,3 +64,52 @@ def ticket_detail(request, pk):
             serializer.save()
             return Response(serializer.data)
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+
+
+@api_view(['GET'])
+def ticket_stats(request):
+
+    now = timezone.now()
+    thirty_days_ago = now - timedelta(days=30)
+    recent_tickets = Ticket.objects.filter(created_at__gte=thirty_days_ago)
+
+    total_tickets = Ticket.objects.count()
+    open_tickets = Ticket.objects.filter(status='open').count()
+
+    if recent_tickets.exists():
+        recent_count = recent_tickets.count()
+        avg_per_day = round(recent_count / 30, 1)
+    else:
+        avg_per_day = 0
+
+    priority_breakdown = Ticket.objects.values('priority').annotate(
+        count=Count('priority')
+    )
+
+    priority_dict = {}
+    for item in priority_breakdown:
+        priority_dict[item['priority']] = item['count']
+
+    for p in ['low', 'medium', 'high', 'critical']:
+        if p not in priority_dict:
+            priority_dict[p] = 0
+
+    category_breakdown = Ticket.objects.values('category').annotate(
+        count=Count('category')
+    )
+
+    category_dict = {}
+    for item in category_breakdown:
+        category_dict[item['category']] = item['count']
+
+    for c in ['billing', 'technical', 'account', 'general']:
+        if c not in category_dict:
+            category_dict[c] = 0
+
+    return Response({
+        'total_tickets': total_tickets,
+        'open_tickets': open_tickets,
+        'avg_tickets_per_day': avg_per_day,
+        'priority_breakdown': priority_dict,
+        'category_breakdown': category_dict,
+    })
